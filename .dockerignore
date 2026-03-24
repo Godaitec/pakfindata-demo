@@ -1,0 +1,15 @@
+__pycache__
+*.pyc
+.git
+.github
+*.egg-info
+.eggs
+dist
+build
+*.log
+.mypy_cache
+.pytest_cache
+node_modules
+.vscode
+.idea
+scripts

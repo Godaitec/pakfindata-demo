@@ -1,0 +1,32 @@
+services:
+  pakfindata:
+    build: .
+    container_name: pakfindata-demo
+    ports:
+      - "8502:8501"
+    environment:
+      - DEMO_MODE=1
+      - PSX_DATA_ROOT=/app/data
+      # LLM Configuration (optional)
+      # Uncomment ONE provider and set your API key:
+      #
+      # Option 1: OpenAI
+      # - LLM_PROVIDER=openai
+      # - LLM_API_KEY=sk-your-openai-key
+      # - LLM_MODEL=gpt-4o-mini
+      #
+      # Option 2: Anthropic
+      # - LLM_PROVIDER=anthropic
+      # - LLM_API_KEY=sk-ant-your-anthropic-key
+      # - LLM_MODEL=claude-sonnet-4-20250514
+      #
+      # Option 3: No LLM (default)
+      - LLM_PROVIDER=none
+    volumes:
+      - ./data:/app/data:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

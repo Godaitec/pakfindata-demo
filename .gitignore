@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Demo data (large files — download separately)
+data/psx.sqlite
+data/tick_bars.db
+data/pakfindata.duckdb
+data/tick_logs_cloud/*.jsonl
+data/intraday/*.csv
+data/intraday/*.json
+data/downloads/daily/
+data/sbp_easydata/series/
+
+# Keep directory structure
+!data/.gitkeep
+!data/tick_logs_cloud/.gitkeep
+!data/intraday/.gitkeep
+!data/downloads/.gitkeep
+!data/downloads/reference/
+!data/sbp_easydata/.gitkeep
+!data/sbp_easydata/catalog.json
+
+# Logs
+*.log
+*.jsonl
+
+# Docker volumes
+docker-data/
+
+# Environment
+.env
+.env.local
+PAKFINDATA_DEMO_GIT_PROMPT.md
+*.Zone.Identifier
+*:Zone.Identifier
