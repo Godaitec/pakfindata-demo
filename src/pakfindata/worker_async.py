@@ -15,6 +15,7 @@ Usage:
 """
 
 from __future__ import annotations
+from pakfindata import config
 
 import argparse
 import asyncio

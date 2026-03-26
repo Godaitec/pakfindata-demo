@@ -1,3 +1,4 @@
+from pakfindata import config
 """Sync orchestration for EOD data."""
 
 from dataclasses import dataclass, field

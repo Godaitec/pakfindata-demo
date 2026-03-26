@@ -1,3 +1,4 @@
+from pakfindata import config
 """Tick daily summary — precomputed per-symbol metrics from tick_bars.db.
 
 Reads ohlcv_5s + raw_ticks from tick_bars.db, computes daily aggregates,

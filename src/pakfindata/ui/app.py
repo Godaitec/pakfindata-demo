@@ -32,6 +32,8 @@ try:
 except Exception:
     pass
 
+import pakfindata.demo  # noqa: F401  — patches st.button in demo mode
+
 from pakfindata.analytics import (
     get_current_market_with_sectors,
     get_latest_market_analytics,

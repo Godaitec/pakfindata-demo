@@ -1,3 +1,4 @@
+from pakfindata import config
 """Background worker for bulk deep scraping jobs.
 
 This script runs as a separate process to scrape company data without

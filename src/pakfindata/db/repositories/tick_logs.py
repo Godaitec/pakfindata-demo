@@ -1,3 +1,4 @@
+from pakfindata import config
 """Tick logs repository — sync JSONL tick files into tick_logs table."""
 
 import json

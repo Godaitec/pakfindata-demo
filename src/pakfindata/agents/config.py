@@ -1,3 +1,4 @@
+from pakfindata import config
 """Configuration for agentic AI providers and models.
 
 Supports both OpenAI and Anthropic as LLM providers with easy switching.

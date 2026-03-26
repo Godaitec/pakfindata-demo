@@ -1,3 +1,4 @@
+from pakfindata import config
 """
 Agentic AI Chat Interface for PakFinData Explorer.
 

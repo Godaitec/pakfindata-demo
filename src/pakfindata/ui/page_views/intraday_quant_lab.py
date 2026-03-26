@@ -137,7 +137,7 @@ def _render_ai_commentary(key: str, commentary_fn, **kwargs):
 # DATA LOADING  (CSV → DataFrame, cached)
 # ═══════════════════════════════════════════════════════════════════════════════
 
-_DATA_DIR = Path(os.path.expanduser("~/psxdata/intraday"))
+_DATA_DIR = Path(os.environ.get("PSX_DATA_ROOT", os.path.expanduser("~/psxdata"))) / "intraday"
 
 
 @st.cache_data(ttl=300, show_spinner=False)
@@ -884,7 +884,8 @@ def _render_volatility_regime(ohlcv_1h: pd.DataFrame, daily_eod: pd.DataFrame):
     st.markdown("### Volatility Regime Classifier")
     st.caption("Realized vol vs its own average — compression precedes breakouts")
 
-    source = daily_eod if not daily_eod.empty else ohlcv_1h
+    # Prefer hourly (more bars) over daily for vol regime
+    source = ohlcv_1h if not ohlcv_1h.empty else daily_eod
     if source.empty:
         st.warning("No daily or hourly data available.")
         return
@@ -897,9 +898,9 @@ def _render_volatility_regime(ohlcv_1h: pd.DataFrame, daily_eod: pd.DataFrame):
         sym = st.selectbox("Symbol", symbols, key="vol_sym",
                            index=symbols.index("LUCK") if "LUCK" in symbols else 0)
     with c2:
-        vol_window = st.slider("Vol window", 5, 60, 20, key="vol_win")
+        vol_window = st.slider("Vol window", 5, 60, 10, key="vol_win")
     with c3:
-        avg_window = st.slider("Avg vol window", 20, 120, 60, key="vol_avg")
+        avg_window = st.slider("Avg vol window", 10, 120, 20, key="vol_avg")
 
     sdf = source[source["symbol"] == sym].sort_values(dt_col).copy()
     if len(sdf) < avg_window + 5:

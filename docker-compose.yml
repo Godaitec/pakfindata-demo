@@ -1,6 +1,7 @@
 services:
   pakfindata:
-    build: .
+    image: ghcr.io/godaitec/pakfindata-demo:latest
+    # build: .
     container_name: pakfindata-demo
     ports:
       - "8502:8501"
@@ -23,7 +24,7 @@ services:
       # Option 3: No LLM (default)
       - LLM_PROVIDER=none
     volumes:
-      - ./data:/app/data:ro
+      - ./data:/app/data
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]

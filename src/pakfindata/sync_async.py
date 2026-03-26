@@ -1,3 +1,4 @@
+from pakfindata import config
 """Async sync orchestration for EOD data.
 
 Uses AsyncPSXFetcher for concurrent HTTP fetches, then upserts

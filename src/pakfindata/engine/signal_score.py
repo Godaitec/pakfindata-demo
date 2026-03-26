@@ -13,6 +13,7 @@ Creates:
 """
 
 from __future__ import annotations
+from pakfindata import config
 
 import numpy as np
 import pandas as pd

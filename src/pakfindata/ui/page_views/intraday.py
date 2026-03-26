@@ -1,3 +1,4 @@
+from pakfindata import config
 """Intraday Trading Terminal — PSX tick-level analytics.
 
 Tabs:
@@ -411,13 +412,12 @@ def render_intraday():
     h1, h2, h3 = st.columns([2, 1, 1])
     with h1:
         st.markdown("## Intraday Trading Terminal")
+        st.caption("PSX tick-level analytics, market breadth & momentum")
 
     # Demo tooltip
     from pakfindata.demo import demo_tooltip, demo_badge, gate_live_feature
     demo_badge()
     demo_tooltip("Intraday Analysis", "Intraday OHLCV from DPS timeseries API. Supports bar resampling (5s to 1h). KSE100 index overlay available.")
-
-        st.caption("PSX tick-level analytics, market breadth & momentum")
     with h2:
         render_market_status_badge()
     with h3:

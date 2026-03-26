@@ -1,3 +1,4 @@
+from pakfindata import config
 """Sector Analysis — sector rotation, relative performance, index weights."""
 
 import glob

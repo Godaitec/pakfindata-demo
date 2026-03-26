@@ -1,3 +1,4 @@
+from pakfindata import config
 """Futures, contracts, and odd-lot data page."""
 
 import calendar
@@ -342,10 +343,18 @@ def _decode_odl_df(df: pd.DataFrame) -> pd.DataFrame:
     if df.empty:
         return df
 
+    # Ensure numeric columns are numeric
+    for col in ["open", "high", "low", "close", "volume", "prev_close",
+                "change_value", "change_pct", "turnover"]:
+        if col in df.columns:
+            df[col] = pd.to_numeric(df[col], errors="coerce")
+
     decoded = df["symbol"].apply(parse_symbol_info)
     df = df.copy()
     df["security_type"] = decoded.apply(lambda x: x.get("security_type") or "Unknown")
-    df["tenor_years"] = decoded.apply(lambda x: x.get("tenor_years"))
+    df["tenor_years"] = pd.to_numeric(
+        decoded.apply(lambda x: x.get("tenor_years")), errors="coerce"
+    )
     df["maturity_date"] = decoded.apply(lambda x: x.get("maturity_date"))
     df["is_government"] = decoded.apply(lambda x: x.get("is_government", True))
     df["is_islamic"] = decoded.apply(lambda x: x.get("is_islamic", False))
@@ -593,7 +602,7 @@ def _month_num(abbr: str) -> int:
 def _load_oi_from_xls(_db_key: str, date: str) -> pd.DataFrame:
     """Load real OI data from PSX DFC XLS file (second sheet)."""
     import glob as _glob
-    pattern = fstr(config.DATA_ROOT / "downloads/daily/{date}/futures/futures_oi_dfc_*.xls")
+    pattern = str(config.DATA_ROOT / f"downloads/daily/{date}/futures/futures_oi_dfc_*.xls")
     files = _glob.glob(pattern)
     if not files:
         return pd.DataFrame()
@@ -651,6 +660,11 @@ def _load_futures_snapshot(_db_key: str, date: str) -> pd.DataFrame:
     if fut.empty:
         return pd.DataFrame()
 
+    # Coerce numeric columns
+    for col in ["fut_close", "fut_volume", "fut_prev_close", "fut_change_pct"]:
+        if col in fut.columns:
+            fut[col] = pd.to_numeric(fut[col], errors="coerce")
+
     # Keep near-month contract per symbol
     near = fut.drop_duplicates("base_symbol", keep="first")
 
@@ -662,6 +676,9 @@ def _load_futures_snapshot(_db_key: str, date: str) -> pd.DataFrame:
     )
 
     merged = near.merge(spot, left_on="base_symbol", right_on="symbol", how="left")
+    for col in ["fut_close", "spot_close", "fut_volume", "spot_volume", "spot_prev"]:
+        if col in merged.columns:
+            merged[col] = pd.to_numeric(merged[col], errors="coerce")
     merged["basis"] = merged["fut_close"] - merged["spot_close"]
     merged["basis_pct"] = (merged["basis"] / merged["spot_close"] * 100).round(3)
 
@@ -706,6 +723,9 @@ def _load_futures_history(_db_key: str, symbol: str, days: int = 30) -> pd.DataF
     )
 
     merged = fut.merge(spot, on="date", how="inner").sort_values("date")
+    for col in ["fut_close", "spot_close", "fut_volume", "spot_volume"]:
+        if col in merged.columns:
+            merged[col] = pd.to_numeric(merged[col], errors="coerce")
     merged["basis"] = merged["fut_close"] - merged["spot_close"]
     merged["basis_pct"] = (merged["basis"] / merged["spot_close"] * 100).round(3)
     return merged

@@ -1,3 +1,4 @@
+from pakfindata import config
 """Base agent class for PakFinData agentic AI.
 
 Provides the foundation for all specialist agents with common

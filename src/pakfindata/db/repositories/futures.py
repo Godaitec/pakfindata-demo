@@ -168,7 +168,13 @@ def get_futures_eod(
     query += " ORDER BY date DESC, symbol LIMIT ?"
     params.append(limit)
 
-    return pd.read_sql_query(query, con, params=params)
+    df = pd.read_sql_query(query, con, params=params)
+    # Coerce numeric columns that may be stored as object
+    for col in ["open", "high", "low", "close", "volume", "prev_close",
+                "change_value", "change_pct", "turnover"]:
+        if col in df.columns:
+            df[col] = pd.to_numeric(df[col], errors="coerce")
+    return df
 
 
 def get_futures_dates(con: sqlite3.Connection) -> list[str]:

@@ -18,6 +18,7 @@ Sections:
 """
 
 from __future__ import annotations
+from pakfindata import config
 
 import json
 import sqlite3
@@ -278,8 +279,8 @@ def _load_raw_ticks(date_str: str, symbol: str) -> pd.DataFrame:
     ts_end = day_end.timestamp()
 
     # Method 1: DuckDB direct JSONL query (50-100x faster than line-by-line)
-    cloud_path = Path(fstr(config.DATA_ROOT / "tick_logs_cloud/ticks_{date_str}.jsonl"))
-    local_path = Path(fstr(config.DATA_ROOT / "tick_logs/ticks_{date_str}.jsonl"))
+    cloud_path = Path(str(config.DATA_ROOT / f"tick_logs_cloud/ticks_{date_str}.jsonl"))
+    local_path = Path(str(config.DATA_ROOT / f"tick_logs/ticks_{date_str}.jsonl"))
     jsonl_path = cloud_path if cloud_path.exists() else local_path
 
     if jsonl_path.exists():

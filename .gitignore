@@ -7,7 +7,7 @@ dist/
 build/
 .eggs/
 *.egg
-
+*.tar.gz
 # Virtual environments
 .venv/
 venv/
@@ -45,6 +45,14 @@ data/sbp_easydata/series/
 # Logs
 *.log
 *.jsonl
+
+# Claude Code
+.claude/
+
+# Additional data files
+data/commod/
+data/psx.sqlite-shm
+data/psx.sqlite-wal
 
 # Docker volumes
 docker-data/

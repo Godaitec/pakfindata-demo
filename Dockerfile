@@ -18,7 +18,7 @@ COPY src/ ./src/
 COPY .streamlit/ ./.streamlit/
 
 # Copy demo data
-COPY data/ ./data/
+# COPY data/ ./data/
 
 # Streamlit config
 RUN mkdir -p ~/.streamlit && \

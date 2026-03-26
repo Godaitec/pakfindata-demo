@@ -1,3 +1,4 @@
+from pakfindata import config
 """
 Database connection factory — routes queries to the right engine.
 

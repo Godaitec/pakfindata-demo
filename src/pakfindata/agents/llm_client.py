@@ -1,3 +1,4 @@
+from pakfindata import config
 """LLM client abstraction for multi-provider support.
 
 Provides a unified interface for both OpenAI and Anthropic APIs,

@@ -2,8 +2,31 @@
 Demo mode utilities — tooltips, badges, feature gating.
 """
 
+import re
 import streamlit as st
 from pakfindata.config import DEMO_MODE, LLM_PROVIDER, LLM_API_KEY, LLM_MODEL
+
+# ── Sync button keywords (auto-disabled in demo mode) ────────────────────
+_SYNC_KEYWORDS = re.compile(
+    r"sync|seed|scrape|fetch|migrate|backfill|start collector|start service"
+    r"|start background|run full|stop sync|stop scrape|batch scrape"
+    r"|deep scrape|download|csv →|fresh sync|resume|refresh ranking"
+    r"|load.*data|start.*load",
+    re.IGNORECASE,
+)
+
+_original_button = st.button
+
+
+def _demo_button(label, *args, **kwargs):
+    """Wrapper that auto-disables sync/scrape buttons in demo mode."""
+    if DEMO_MODE and _SYNC_KEYWORDS.search(str(label)):
+        kwargs["disabled"] = True
+    return _original_button(label, *args, **kwargs)
+
+
+if DEMO_MODE:
+    st.button = _demo_button
 
 
 def demo_badge():

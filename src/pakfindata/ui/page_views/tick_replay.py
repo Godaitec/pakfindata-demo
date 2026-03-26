@@ -4,6 +4,7 @@ All animation runs in browser JavaScript at 60fps. Streamlit sends data once.
 """
 
 from __future__ import annotations
+from pakfindata import config
 
 import json
 from pathlib import Path

@@ -1,3 +1,4 @@
+from pakfindata import config
 """Mutual Fund + ETF Explorer — fund directory, NAV charts, rankings, quant analytics."""
 
 import math
@@ -152,7 +153,6 @@ def _render_sync_tools(con):
             with st.spinner("Seeding mutual funds from MUFAP..."):
                 try:
                     from pakfindata.sync_mufap import seed_mutual_funds
-from pakfindata import config
                     result = seed_mutual_funds()
                     st.success(
                         f"Seeded {result.get('inserted', 0)} funds "

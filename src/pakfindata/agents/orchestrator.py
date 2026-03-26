@@ -1,3 +1,4 @@
+from pakfindata import config
 """Agent orchestrator for PakFinData agentic AI.
 
 Routes user queries to appropriate specialist agents based on intent.

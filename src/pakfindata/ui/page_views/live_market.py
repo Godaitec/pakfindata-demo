@@ -36,13 +36,12 @@ def render_live_market():
     h1, h2, h3 = st.columns([2, 1, 1])
     with h1:
         st.markdown("## \U0001f4e1 Live Market")
+        st.caption("Real-time PSX data \u2022 Auto-refreshes every 60s")
 
     # Demo tooltip
     from pakfindata.demo import demo_tooltip, demo_badge, gate_live_feature
     demo_badge()
     demo_tooltip("Live Market", "Real-time market data for PSX equities. In demo mode, showing last trading day's closing data.")
-
-        st.caption("Real-time PSX data \u2022 Auto-refreshes every 60s")
     with h2:
         render_market_status_badge()
     with h3:

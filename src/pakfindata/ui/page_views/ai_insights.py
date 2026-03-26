@@ -1,3 +1,4 @@
+from pakfindata import config
 """AI insights and analysis page."""
 
 from datetime import datetime, timedelta

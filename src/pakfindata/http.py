@@ -1,3 +1,4 @@
+from pakfindata import config
 """HTTP client with retries, backoff, jitter, and polite delays."""
 
 import random

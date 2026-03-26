@@ -1,3 +1,4 @@
+from pakfindata import config
 """PMEX Commodities Terminal — Professional trading analytics.
 
 Tabs:

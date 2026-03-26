@@ -518,9 +518,10 @@ def get_top_list(
         DataFrame with ranked symbols
     """
     if ts is None:
-        # Get latest ts
+        # Get latest ts that has the requested rank_type
         cur = con.execute(
-            "SELECT MAX(ts) as max_ts FROM analytics_symbol_snapshot"
+            "SELECT MAX(ts) as max_ts FROM analytics_symbol_snapshot WHERE rank_type = ?",
+            (rank_type,),
         )
         row = cur.fetchone()
         ts = row[0] if row else None
